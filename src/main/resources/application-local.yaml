@@ -1,0 +1,58 @@
+spring:
+  # ===================================================================
+  # Docker Compose Integration (Local Dev Lifecycle)
+  # ===================================================================
+  docker:
+    compose:
+      enabled: true
+      lifecycle-management: start-and-stop
+      readiness:
+        wait: always
+        timeout: 30s
+
+  # ===================================================================
+  # Datasource Configuration
+  # ===================================================================
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ai_playground
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      pool-name: DevHikariCP
+
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+
+# =====================================================================
+# Observability, Metrics & Tracing (Actuator & OpenTelemetry)
+# =====================================================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  tracing:
+    sampling:
+      probability: 1.0 # 100% trace capture locally
+  otlp:
+    tracing:
+      endpoint: http://localhost:4318/v1/traces
+
+logging:
+  level:
+    root: INFO
+    com.example: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor: DEBUG
+    org.springframework.ai.model.tool: DEBUG
+    org.springframework.ai.ollama: DEBUG
