@@ -21,6 +21,12 @@
         <jacoco.version>0.8.16</jacoco.version>
         <sonar-maven-plugin.version>5.9.0.7382</sonar-maven-plugin.version>
         <testcontainers-redis.version>2.2.2</testcontainers-redis.version>
+        <!-- SonarQube Cloud -->
+        <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+        <sonar.organization>ckirishanth</sonar.organization>
+        <sonar.projectKey>ckirishanth_sentinelops</sonar.projectKey>
+        <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
+        <sonar.exclusions>**/SentinelOpsApplication.java,**/dto/**,**/config/**,**/properties/**,**/seeder/**</sonar.exclusions>
     </properties>
 
     <dependencyManagement>
