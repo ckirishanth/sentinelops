@@ -73,7 +73,7 @@ public class DepartmentEmployeeLifeCycleIntegrationTest extends BaseIntegrationT
     @DisplayName("Deleting manager employee safely nullifies manager_id without deleting department")
     void shouldNullifyManagerWhenManagerEmployeeIsDeleted() {
         restTestClient.delete()
-                .uri("/api/companies/{companyId}/departments/{deptId}/employees/{empId}",
+                .uri("/api/v1/companies/{companyId}/departments/{deptId}/employees/{empId}",
                         companyId, departmentId, managerEmployeeId)
                 .exchange()
                 .expectStatus().isNoContent();
@@ -96,7 +96,7 @@ public class DepartmentEmployeeLifeCycleIntegrationTest extends BaseIntegrationT
     @DisplayName("Deleting department cascades and deletes all associated employees")
     void shouldCascadeDeleteEmployeesWhenDepartmentDeleted() {
         restTestClient.delete()
-                .uri("/api/companies/{companyId}/departments/{deptId}", companyId, departmentId)
+                .uri("/api/v1/companies/{companyId}/departments/{deptId}", companyId, departmentId)
                 .exchange()
                 .expectStatus().isNoContent();
 

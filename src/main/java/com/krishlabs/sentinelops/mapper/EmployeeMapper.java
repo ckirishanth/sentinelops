@@ -17,8 +17,8 @@ public class EmployeeMapper {
     ) {
         Employee employee = new Employee();
 
-        employee.setName(request.name());
-        employee.setRole(request.role());
+        employee.setName(request.name().strip());
+        employee.setRole(request.role().strip());
         department.addEmployee(employee);
 
         return employee;

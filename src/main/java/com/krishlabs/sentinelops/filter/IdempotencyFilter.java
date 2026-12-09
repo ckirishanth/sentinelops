@@ -39,7 +39,17 @@ public class IdempotencyFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         return !"POST".equalsIgnoreCase(request.getMethod())
+                || !isApiPath(request)
                 || !StringUtils.hasText(request.getHeader(HEADER_IDEMPOTENCY_KEY));
+    }
+
+    private boolean isApiPath(HttpServletRequest request) {
+        String uri = request.getRequestURI();
+        String contextPath = request.getContextPath();
+        String path = (contextPath != null && !contextPath.isEmpty() && uri.startsWith(contextPath))
+                ? uri.substring(contextPath.length())
+                : uri;
+        return path.startsWith("/api/");
     }
 
     @Override

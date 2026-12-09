@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1/ai/triage")
+@RequestMapping(path = "/api/{version}/ai/triage", version = "1.0")
 public class TriageAiController {
 
    private final TriageAiService triageAiService;

@@ -37,11 +37,11 @@ public class SecurityConfig {
                         // Sensitive Actuator metrics restricted to administrators
                         .requestMatchers("/actuator/**").hasRole("ADMIN")
                         // Public business endpoints
-                        .requestMatchers("/api/companies/**").permitAll()
+                        .requestMatchers("/api/*/companies/**").permitAll()
                         // Fine-grained authority & role mapping
-                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/api/v1/tickets/**").hasAuthority("ai:admin")
-                        .requestMatchers("/api/v1/ai/**").hasAuthority("ai:chat")
+                        .requestMatchers("/api/*/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/*/tickets/**").hasAuthority("ai:admin")
+                        .requestMatchers("/api/*/ai/**").hasAuthority("ai:chat")
                         .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults())
                 .exceptionHandling(exception -> exception

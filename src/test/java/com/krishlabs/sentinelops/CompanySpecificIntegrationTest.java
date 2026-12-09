@@ -87,7 +87,7 @@ public class CompanySpecificIntegrationTest extends BaseIntegrationTest {
     @DisplayName("Query with whitespace should be stripped and match successfully")
     void shouldStripWhitespaceAndFindCompany() {
         Map<String, Object> body = restTestClient.get()
-                .uri(uriBuilder -> uriBuilder.path("/api/companies")
+                .uri(uriBuilder -> uriBuilder.path("/api/v1/companies")
                         .queryParam("name", "   Alpha Tech   ")
                         .build())
                 .exchange()
@@ -109,7 +109,7 @@ public class CompanySpecificIntegrationTest extends BaseIntegrationTest {
     @DisplayName("Invalid year range should return 400 Bad Request")
     void shouldReturnBadRequestWhenYearRangeIsInvalid() {
         ProblemDetail body = restTestClient.get()
-                .uri(uriBuilder -> uriBuilder.path("/api/companies")
+                .uri(uriBuilder -> uriBuilder.path("/api/v1/companies")
                         .queryParam("foundedAfter", 2025)
                         .queryParam("foundedBefore", 2010)
                         .build())

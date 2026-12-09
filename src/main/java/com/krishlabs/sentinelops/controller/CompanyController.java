@@ -20,7 +20,7 @@ import java.net.URI;
 
 @Validated
 @RestController
-@RequestMapping("/api/companies")
+@RequestMapping(path = "/api/{version}/companies", version = "1.0")
 @RequiredArgsConstructor
 public class CompanyController {
 

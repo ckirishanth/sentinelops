@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 @Validated
 @RestController
-@RequestMapping("/api/v1/tickets")
+@RequestMapping(path = "/api/{version}/tickets", version = "1.0")
 @RequiredArgsConstructor
 public class SupportTicketController {
 

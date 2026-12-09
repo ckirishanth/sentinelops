@@ -14,6 +14,8 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.accept.InvalidApiVersionException;
+import org.springframework.web.accept.MissingApiVersionException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -157,6 +159,34 @@ public class GlobalExceptionHandler {
                 HttpStatus.BAD_REQUEST,
                 "MISSING_PARAMETER",
                 "Required parameter '" + ex.getParameterName() + "' is missing",
+                request
+        );
+    }
+
+    @ExceptionHandler(InvalidApiVersionException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidApiVersion(
+            InvalidApiVersionException ex,
+            HttpServletRequest request) {
+
+        String message = ex.getReason() != null ? ex.getReason() : "Invalid API version";
+        return buildError(
+                HttpStatus.BAD_REQUEST,
+                "INVALID_API_VERSION",
+                message,
+                request
+        );
+    }
+
+    @ExceptionHandler(MissingApiVersionException.class)
+    public ResponseEntity<ErrorResponse> handleMissingApiVersion(
+            MissingApiVersionException ex,
+            HttpServletRequest request) {
+
+        String message = ex.getReason() != null ? ex.getReason() : "API version is required";
+        return buildError(
+                HttpStatus.BAD_REQUEST,
+                "MISSING_API_VERSION",
+                message,
                 request
         );
     }

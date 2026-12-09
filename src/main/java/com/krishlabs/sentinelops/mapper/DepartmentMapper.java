@@ -17,7 +17,7 @@ public class DepartmentMapper {
             Company company
     ) {
         Department department = new Department();
-        department.setName(request.name());
+        department.setName(request.name().strip());
         company.addDepartment(department);
         return department;
     }

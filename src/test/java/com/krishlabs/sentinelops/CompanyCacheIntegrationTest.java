@@ -54,7 +54,7 @@ class CompanyCacheIntegrationTest extends BaseIntegrationTest {
         assertThat(cache.get(companyId)).isNull();
 
         CompanyResponse firstBody = restTestClient.get()
-                .uri("/api/companies/{id}", companyId)
+                .uri("/api/v1/companies/{id}", companyId)
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(CompanyResponse.class)
@@ -73,7 +73,7 @@ class CompanyCacheIntegrationTest extends BaseIntegrationTest {
         companyRepository.saveAndFlush(entity);
 
         CompanyResponse secondBody = restTestClient.get()
-                .uri("/api/companies/{id}", companyId)
+                .uri("/api/v1/companies/{id}", companyId)
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(CompanyResponse.class)
@@ -89,7 +89,7 @@ class CompanyCacheIntegrationTest extends BaseIntegrationTest {
         Cache cache = getCache();
 
         restTestClient.get()
-                .uri("/api/companies/{id}", companyId)
+                .uri("/api/v1/companies/{id}", companyId)
                 .exchange()
                 .expectStatus().isOk();
         assertThat(cache.get(companyId)).isNotNull();
@@ -103,7 +103,7 @@ class CompanyCacheIntegrationTest extends BaseIntegrationTest {
         );
 
         restTestClient.put()
-                .uri("/api/companies/{id}", companyId)
+                .uri("/api/v1/companies/{id}", companyId)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(updateRequest)
                 .exchange()
@@ -112,7 +112,7 @@ class CompanyCacheIntegrationTest extends BaseIntegrationTest {
         assertThat(cache.get(companyId)).isNull();
 
         CompanyResponse nextGetBody = restTestClient.get()
-                .uri("/api/companies/{id}", companyId)
+                .uri("/api/v1/companies/{id}", companyId)
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(CompanyResponse.class)
@@ -129,7 +129,7 @@ class CompanyCacheIntegrationTest extends BaseIntegrationTest {
         Cache cache = getCache();
 
         restTestClient.get()
-                .uri("/api/companies/{id}", companyId)
+                .uri("/api/v1/companies/{id}", companyId)
                 .exchange()
                 .expectStatus().isOk();
         assertThat(cache.get(companyId)).isNotNull();
@@ -143,7 +143,7 @@ class CompanyCacheIntegrationTest extends BaseIntegrationTest {
         );
 
         restTestClient.patch()
-                .uri("/api/companies/{id}", companyId)
+                .uri("/api/v1/companies/{id}", companyId)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(patchRequest)
                 .exchange()
@@ -152,7 +152,7 @@ class CompanyCacheIntegrationTest extends BaseIntegrationTest {
         assertThat(cache.get(companyId)).isNull();
 
         CompanyResponse getBody = restTestClient.get()
-                .uri("/api/companies/{id}", companyId)
+                .uri("/api/v1/companies/{id}", companyId)
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(CompanyResponse.class)
@@ -168,20 +168,20 @@ class CompanyCacheIntegrationTest extends BaseIntegrationTest {
         Cache cache = getCache();
 
         restTestClient.get()
-                .uri("/api/companies/{id}", companyId)
+                .uri("/api/v1/companies/{id}", companyId)
                 .exchange()
                 .expectStatus().isOk();
         assertThat(cache.get(companyId)).isNotNull();
 
         restTestClient.delete()
-                .uri("/api/companies/{id}", companyId)
+                .uri("/api/v1/companies/{id}", companyId)
                 .exchange()
                 .expectStatus().isNoContent();
 
         assertThat(cache.get(companyId)).isNull();
 
         restTestClient.get()
-                .uri("/api/companies/{id}", companyId)
+                .uri("/api/v1/companies/{id}", companyId)
                 .exchange()
                 .expectStatus().isNotFound();
     }

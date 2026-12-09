@@ -18,7 +18,7 @@ import java.net.URI;
 
 @Validated
 @RestController
-@RequestMapping("/api/companies/{companyId}/departments/{departmentId}/employees")
+@RequestMapping(path = "/api/{version}/companies/{companyId}/departments/{departmentId}/employees", version = "1.0")
 @RequiredArgsConstructor
 public class EmployeeController {
 

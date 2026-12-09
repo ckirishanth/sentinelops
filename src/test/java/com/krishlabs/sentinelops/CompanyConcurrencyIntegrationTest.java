@@ -129,7 +129,7 @@ public class CompanyConcurrencyIntegrationTest extends BaseIntegrationTest {
                 ready.countDown();
                 start.await(5, TimeUnit.SECONDS);
                 return restTestClient.put()
-                        .uri("/api/companies/{id}", companyId)
+                        .uri("/api/v1/companies/{id}", companyId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .body(request1)
                         .exchange()
@@ -141,7 +141,7 @@ public class CompanyConcurrencyIntegrationTest extends BaseIntegrationTest {
                 ready.countDown();
                 start.await(5, TimeUnit.SECONDS);
                 return restTestClient.put()
-                        .uri("/api/companies/{id}", companyId)
+                        .uri("/api/v1/companies/{id}", companyId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .body(request2)
                         .exchange()

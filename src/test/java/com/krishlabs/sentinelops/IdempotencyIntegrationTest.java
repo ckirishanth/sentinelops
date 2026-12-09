@@ -49,7 +49,7 @@ class IdempotencyIntegrationTest extends BaseIntegrationTest {
         );
 
         CompanyResponse firstBody = restTestClient.post()
-                .uri("/api/companies")
+                .uri("/api/v1/companies")
                 .header(IdempotencyFilter.HEADER_IDEMPOTENCY_KEY, idempotencyKey)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(requestPayload)
@@ -64,7 +64,7 @@ class IdempotencyIntegrationTest extends BaseIntegrationTest {
         assertThat(companyRepository.count()).isEqualTo(1L);
 
         CompanyResponse secondBody = restTestClient.post()
-                .uri("/api/companies")
+                .uri("/api/v1/companies")
                 .header(IdempotencyFilter.HEADER_IDEMPOTENCY_KEY, idempotencyKey)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(requestPayload)
@@ -98,7 +98,7 @@ class IdempotencyIntegrationTest extends BaseIntegrationTest {
         );
 
         ProblemDetail body = restTestClient.post()
-                .uri("/api/companies")
+                .uri("/api/v1/companies")
                 .header(IdempotencyFilter.HEADER_IDEMPOTENCY_KEY, idempotencyKey)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(requestPayload)
@@ -134,7 +134,7 @@ class IdempotencyIntegrationTest extends BaseIntegrationTest {
         );
 
         restTestClient.post()
-                .uri("/api/companies")
+                .uri("/api/v1/companies")
                 .header(IdempotencyFilter.HEADER_IDEMPOTENCY_KEY, idempotencyKey)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(validPayload)
